@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Popular Browsers | Web Browsers</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Site script: opens and closes the menu on small screens -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -14,10 +17,15 @@
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
 
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
+
             <!-- Nav -->
-            <nav class="main-nav" aria-label="Main menu">
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a></li>
                     <li><a href="browserhistory.html">Browser History</a></li>
                     <li><a href="popularbrowsers.html" aria-current="page">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html">Key Concepts</a></li>
@@ -38,6 +46,7 @@
                 who leads on desktop and mobile as of September 2026.
             </p>
             <div class="table-wrap">
+                <!-- data-label holds each column name; the CSS shows it when the table is stacked into cards on phones -->
                 <table class="browser-table">
                     <caption>Browser market share (StatCounter, September 2026)</caption>
                     <thead>
@@ -56,64 +65,100 @@
                                 <img src="images/chrome.png" alt="Google Chrome logo" width="48" height="48">
                                 Google Chrome
                             </th>
-                            <td>Google</td>
-                            <td>Chromium</td>
-                            <td class="num">65.72%</td>
-                            <td class="num">66.01%</td>
-                            <td>The most popular browser on both desktop and mobile. Known for its speed, performance and clean design.</td>
+                            <td data-label="Owner">Google</td>
+                            <td data-label="Engine">Blink</td>
+                            <td data-label="Desktop share" class="num">65.72%</td>
+                            <td data-label="Mobile share" class="num">66.01%</td>
+                            <td data-label="Highlights">The most popular browser on both desktop and mobile. Known for its speed, performance and clean design.</td>
                         </tr>
                         <tr>
                             <th scope="row">
                                 <img src="images/edge.png" alt="Microsoft Edge logo" width="48" height="48">
                                 Microsoft Edge
                             </th>
-                            <td>Microsoft</td>
-                            <td>Chromium</td>
-                            <td class="num">14.55%</td>
-                            <td class="num"> - </td>
-                            <td>The default browser on Windows. Rebuilt on Chromium and released to the public in 2020.</td>
+                            <td data-label="Owner">Microsoft</td>
+                            <td data-label="Engine">Blink</td>
+                            <td data-label="Desktop share" class="num">14.55%</td>
+                            <td data-label="Mobile share" class="num">&ndash;</td>
+                            <td data-label="Highlights">The default browser on Windows. Rebuilt on Chromium and released to the public in 2020.</td>
                         </tr>
                         <tr>
                             <th scope="row">
                                 <img src="images/safari.png" alt="Safari logo" width="48" height="48">
                                 Safari
                             </th>
-                            <td>Apple</td>
-                            <td>WebKit</td>
-                            <td class="num">7.68%</td>
-                            <td class="num">26.33%</td>
-                            <td>Built into every Mac, iPhone and iPad. One of the few browsers not based on Chromium.</td>
+                            <td data-label="Owner">Apple</td>
+                            <td data-label="Engine">WebKit</td>
+                            <td data-label="Desktop share" class="num">7.68%</td>
+                            <td data-label="Mobile share" class="num">26.33%</td>
+                            <td data-label="Highlights">Built into every Mac, iPhone and iPad. One of the few browsers not based on Chromium.</td>
                         </tr>
                         <tr>
                             <th scope="row">
                                 <img src="images/firefox.png" alt="Firefox logo" width="48" height="48">
                                 Firefox
                             </th>
-                            <td>Mozilla Corporation</td>
-                            <td>Gecko</td>
-                            <td class="num">6.01%</td>
-                            <td class="num">0.76%</td>
-                            <td>Free and open source. One of the oldest browsers still around, with a peak share of 32.21% in 2009.</td>
+                            <td data-label="Owner">Mozilla Corporation</td>
+                            <td data-label="Engine">Gecko</td>
+                            <td data-label="Desktop share" class="num">6.01%</td>
+                            <td data-label="Mobile share" class="num">0.76%</td>
+                            <td data-label="Highlights">Free and open source. One of the oldest browsers still around, with a peak share of 32.21% in 2009.</td>
                         </tr>
                         <tr>
                             <th scope="row">
                                 <img src="images/opera.png" alt="Opera logo" width="48" height="48">
                                 Opera
                             </th>
-                            <td>Opera</td>
-                            <td>Chromium</td>
-                            <td class="num">2.06%</td>
-                            <td class="num">1.21%</td>
-                            <td>One of many browsers built on Chromium, along with Edge and Brave.</td>
+                            <td data-label="Owner">Opera</td>
+                            <td data-label="Engine">Blink</td>
+                            <td data-label="Desktop share" class="num">2.06%</td>
+                            <td data-label="Mobile share" class="num">1.21%</td>
+                            <td data-label="Highlights">One of many browsers built on Chromium, along with Edge and Brave.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <p class="note">
-                -Edge is not in the top six mobile browsers.
+                &ndash; Edge is not in the top six mobile browsers.
                 Samsung Internet (3.58%) and UC Browser (0.75%) round out the
                 top six mobile browsers.
             </p>
+
+            <section>
+                <h2>Why Desktop and Mobile Differ</h2>
+                <p>
+                    The table shows some big gaps between desktop and mobile. Safari has
+                    about a quarter of mobile users but under 8% on desktop, while Edge is
+                    second on desktop but does not make the mobile top six. The main
+                    reason is that most people use the browser that came with their device.
+                </p>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Defaults Win</h3>
+                        <ul>
+                            <li>Edge is the default on Windows, which runs most desktop computers, but Microsoft has no phone platform.</li>
+                            <li>Safari is the default on iPhone. iPhones are a much bigger share of phones than Macs are of computers.</li>
+                            <li>Samsung Internet only shows up on mobile because it comes installed on Samsung phones.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Why Chrome Leads Both</h3>
+                        <ul>
+                            <li>Chrome comes installed on most Android phones, and Android runs most of the world's phones.</li>
+                            <li>On desktop, it is the browser people most often download to replace the default.</li>
+                            <li>Its Google account sync carries bookmarks and passwords between a user's phone and computer.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Browsers Without a Default</h3>
+                        <ul>
+                            <li>Firefox, Opera and Brave are not the default on any major device.</li>
+                            <li>Every one of their users had to choose and install them, which is why their shares are small.</li>
+                            <li>They compete on features such as privacy and ad blocking instead.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
             <section>
                 <h2>Browser Profiles</h2>
@@ -185,13 +230,42 @@
                                 Firefox's default search engine.
                             </li>
                             <li>
-                                Its Gecko engine is the third major engine after Chromium and
-                                WebKit, and keeping it alive helps prevent a browser duopoly.
+                                Its Gecko engine is the third major engine after Blink (Chromium)
+                                and WebKit, and keeping it alive helps prevent a browser duopoly.
                             </li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <div class="card-heading">
+                            <img src="images/opera.png" alt="Opera logo" width="56" height="56">
+                            <h3>Opera</h3>
+                        </div>
+                        <ul>
+                            <li>Started in 1995 as a research project at Telenor, a Norwegian phone company.</li>
+                            <li>Used its own Presto engine until 2013, when it switched to Chromium.</li>
+                            <li>Its Opera Mini app compresses pages on Opera's servers, which made it popular on slow mobile networks.</li>
+                            <li>Known for built-in extras such as a free VPN, an ad blocker and a sidebar for messaging apps.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <div class="card-heading">
+                            <img src="images/brave.png" alt="Brave logo" width="56" height="56">
+                            <h3>Brave</h3>
+                        </div>
+                        <ul>
+                            <li>Founded in 2016 by Brendan Eich, who created JavaScript and co-founded Mozilla.</li>
+                            <li>Built on Chromium, so it works with the same websites and extensions as Chrome.</li>
+                            <li>Blocks ads and trackers by default, which also makes many pages load faster.</li>
+                            <li>Its optional Brave Rewards program pays users in cryptocurrency for viewing privacy-respecting ads.</li>
                         </ul>
                     </article>
                 </div>
             </section>
+
+            <p class="note">
+                Sources: StatCounter Global Stats, company announcements and Wikipedia.
+                See <a href="references.html">References</a>.
+            </p>
         </div>
 
 
