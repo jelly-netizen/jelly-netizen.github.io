@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Griffin Ellis and the Web Browsers class project.">
-    <title>About | Web Browsers</title>
-
-    <!-- Main stylesheet -->
+    <title>Browser History | Web Browsers</title>
     <link rel="stylesheet" href="style.css">
 
     <!-- Site script: opens and closes the menu on small screens -->
@@ -15,7 +12,7 @@
 
 <body>
 
-    <!-- Site header and main menu -->
+    <!-- Site header and main menu-->
     <header class="site-header">
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
@@ -27,12 +24,12 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="howbrowserswork.html">How Browsers Work</a></li>
-                    <li><a href="browserhistory.html">Browser History</a></li>
+                    <li><a href="browserhistory.html" aria-current="page">Browser History</a></li>
                     <li><a href="popularbrowsers.html">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html">Key Concepts</a></li>
                     <li><a href="references.html">References</a></li>
                     <li><a href="quiz.html">Quiz</a></li>
-                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="about.html">About</a></li>
                 </ul>
             </nav>
         </div>
@@ -41,59 +38,216 @@
     <!-- Main page content -->
     <main class="page-content">
         <div class="content-container">
-            <h1 id="page-title">About this website and me</h1>
+            <h1 id="page-title">Browser History</h1>
+            <p class="lead">
+                Web browsers have been around since 1990. In that time they have grown
+                from simple document viewers into full application platforms, and the
+                fight over which browser people use has shaped how the web works.
+            </p>
 
             <section>
-                <h2>About This Project</h2>
-                <p>
-                    This website is a project for KSU IT3203, to present information on web browsers.
-                    It covers how browsers work, how they started, the browser wars, which
-                    browsers are popular today and where browsers are heading. I'll keep
-                    adding to the content and design in later milestones.
-                </p>
+                <h2>Timeline</h2>
+                <!-- On phones the timeline stays compact: the year sits beside each event -->
+                <div class="table-wrap">
+                    <table class="data-table timeline">
+                        <caption>Major events in browser history</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Year</th>
+                                <th scope="col">Event</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">1990</th><td>Tim Berners-Lee writes WorldWideWeb, the first browser, at CERN.</td></tr>
+                            <tr><th scope="row">1993</th><td>NCSA Mosaic makes the web popular by showing images inline with text.</td></tr>
+                            <tr><th scope="row">1994</th><td>Netscape Navigator is released and quickly takes over the market.</td></tr>
+                            <tr><th scope="row">1995</th><td>Microsoft releases Internet Explorer, and Netscape introduces JavaScript.</td></tr>
+                            <tr><th scope="row">1998</th><td>Netscape releases its source code, which starts the Mozilla project.</td></tr>
+                            <tr><th scope="row">2003</th><td>Apple releases Safari, built on its WebKit engine.</td></tr>
+                            <tr><th scope="row">2004</th><td>Mozilla releases Firefox 1.0.</td></tr>
+                            <tr><th scope="row">2007</th><td>The iPhone brings full web pages to phones.</td></tr>
+                            <tr><th scope="row">2008</th><td>Google releases Chrome.</td></tr>
+                            <tr><th scope="row">2012</th><td>Chrome becomes the most used browser in the world.</td></tr>
+                            <tr><th scope="row">2013</th><td>Google creates the Blink engine from WebKit.</td></tr>
+                            <tr><th scope="row">2015</th><td>Microsoft Edge replaces Internet Explorer as the default in Windows 10.</td></tr>
+                            <tr><th scope="row">2016</th><td>Web use on phones and tablets passes desktop for the first time.</td></tr>
+                            <tr><th scope="row">2020</th><td>Microsoft rebuilds Edge on Chromium.</td></tr>
+                            <tr><th scope="row">2022</th><td>Internet Explorer is retired.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section>
-                <h2>About Me</h2>
+                <h2>Early Browsers</h2>
                 <p>
-                    I'm Griffin Ellis, an Information Technology student at Kennesaw State
-                    University. I'm interested in all things technology related, but my main interests
-                    are game development, self-hosting local servers, and cybersecurity.
+                    The first browsers were built by researchers and students, mostly
+                    to share documents. Within a few years, browsers had become a
+                    business worth fighting over.
                 </p>
-
                 <div class="card-grid">
                     <article class="card">
-                        <h3>Education</h3>
+                        <h3>WorldWideWeb (1990)</h3>
                         <ul>
-                            <li>B.S. in Information Technology</li>
-                            <li>Kennesaw State University</li>
-                            <li>Currently taking IT 3203 Web Development</li>
+                            <li>The first web browser, later renamed Nexus.</li>
+                            <li>Created by Tim Berners-Lee at CERN on a NeXT computer.</li>
+                            <li>It was also an editor, so users could write pages as well as read them.</li>
+                            <li>
+                                It never had a large user base, but it showed what was
+                                possible and led to many more browsers shortly after.
+                            </li>
                         </ul>
                     </article>
+
                     <article class="card">
-                        <h3>Skills</h3>
+                        <h3>NCSA Mosaic (1993)</h3>
                         <ul>
-                            <li>Programming in Java, Python and C</li>
-                            <li>Databases and SQL</li>
-                            <li>HTML and CSS</li>
-                            <li>Game engines: Godot and Unreal Engine</li>
+                            <li>Built by Marc Andreessen and Eric Bina at the NCSA, University of Illinois.</li>
+                            <li>The first mainstream browser, and the first popular one to show images inline with text.</li>
+                            <li>Popular for its interface, reliability, PC support and simple install.</li>
+                            <li>It shaped the idea of what a browser should be.</li>
                         </ul>
                     </article>
+
                     <article class="card">
-                        <h3>Interests</h3>
+                        <h3>Netscape Navigator (1994)</h3>
                         <ul>
-                            <li>Game development</li>
-                            <li>Setting up and managing local servers</li>
-                            <li>Cybersecurity</li>
-                            <li>Embedded systems</li>
+                            <li>Andreessen co-founded Netscape and released Navigator at the end of 1994.</li>
+                            <li>It quickly became the most popular browser, with about 75% of users at its peak.</li>
+                            <li>Netscape created JavaScript in 1995 to make pages interactive.</li>
                         </ul>
                     </article>
                 </div>
             </section>
+
+            <section>
+                <h2>The Browser Wars</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>First Browser War (1995&ndash;2001)</h3>
+                        <p>Internet Explorer vs. Netscape Navigator</p>
+                        <ul>
+                            <li>Internet Explorer 1.0 was built on licensed Mosaic code.</li>
+                            <li>Netscape led the market but was much smaller than Microsoft.</li>
+                            <li>Internet Explorer came free with Windows, and Internet Explorer 3 matched Netscape's features.</li>
+                            <li>Netscape struggled to compete and was bought by America Online (AOL).</li>
+                            <li>Internet Explorer reached about 90% user share in 2001.</li>
+                            <li>
+                                With no real competition left, Microsoft slowed down. After
+                                Internet Explorer 6 (2001), the next version did not arrive
+                                until 2006.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Second Browser War (2004&ndash;2017)</h3>
+                        <p>Internet Explorer vs. Firefox vs. Chrome</p>
+                        <ul>
+                            <li>Netscape open-sourced its browser in 1998, which became the Mozilla project.</li>
+                            <li>Mozilla's Firefox 1.0 came out in 2004 and was downloaded over 100 million times in less than a year.</li>
+                            <li>Netscape was discontinued in 2008, and its users were directed to Firefox.</li>
+                            <li>Google Chrome launched in 2008 and quickly gained users with its speed and simple design.</li>
+                            <li>Chrome was the most used browser by 2012 and had over 60% of users by 2017.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Browsers Go Mobile</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Before Smartphones</h3>
+                        <ul>
+                            <li>Early phone browsers could only show simplified pages made just for phones.</li>
+                            <li>Small screens and slow connections made the normal web hard to use.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>The iPhone and Android</h3>
+                        <ul>
+                            <li>The iPhone (2007) shipped with Safari, which showed full web pages that users could zoom into.</li>
+                            <li>Android followed in 2008 with its own WebKit-based browser.</li>
+                            <li>In 2016, web use on phones and tablets passed desktop for the first time.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Why It Matters</h3>
+                        <ul>
+                            <li>Websites now have to work on every screen size, from phones to large monitors.</li>
+                            <li>This led to <strong>responsive design</strong>, where one site adapts its layout to the screen, as this site does.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>The End of Internet Explorer</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Edge Replaces IE (2015)</h3>
+                        <ul>
+                            <li>Microsoft released Edge with Windows 10 to replace Internet Explorer.</li>
+                            <li>The first Edge used Microsoft's own engine, EdgeHTML.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Edge on Chromium (2020)</h3>
+                        <ul>
+                            <li>Microsoft rebuilt Edge on the open-source Chromium project.</li>
+                            <li>Microsoft's goal was better compatibility with websites and less work for web developers.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>IE Retires (2022)</h3>
+                        <ul>
+                            <li>After more than 25 years, Internet Explorer was retired on June 15, 2022.</li>
+                            <li>Edge includes an "IE mode" for old business websites that still need it.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>The Future of Browsers</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>AI in the Browser</h3>
+                        <ul>
+                            <li>With the development of AI, browsers are being built around AI or with AI integration.</li>
+                            <li>Microsoft Edge and Google Chrome have both added AI features to their browsers.</li>
+                            <li>Some browsers are built entirely around AI, such as ChatGPT Atlas.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>WebAssembly</h3>
+                        <ul>
+                            <li>A standard for bringing near-native performance to the web, made an official W3C standard in 2019.</li>
+                            <li>Works alongside JavaScript.</li>
+                            <li>Allows languages such as C, C++ and Rust to run in the browser.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Privacy</h3>
+                        <ul>
+                            <li>Safari and Firefox block third-party tracking cookies by default.</li>
+                            <li>Brave blocks ads and trackers out of the box.</li>
+                            <li>Privacy features have become one of the main ways browsers compete.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <p class="note">
+                Sources: Tim Berners-Lee (W3C), the Mozilla project history, the Google
+                and Chromium blogs, the Windows Experience Blog and Wikipedia.
+                See <a href="references.html">References</a>.
+            </p>
         </div>
     </main>
 
-    <!-- Site footer with the class project note -->
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-content">
             <p>This website is a class project for IT 3203 Web Development.</p>
