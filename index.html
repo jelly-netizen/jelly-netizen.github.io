@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Browsers</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Site script: opens and closes the menu on small screens -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -13,9 +16,14 @@
     <header class="site-header">
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
-            <nav class="main-nav" aria-label="Main menu">
+
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
                 <ul>
                     <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a></li>
                     <li><a href="browserhistory.html">Browser History</a></li>
                     <li><a href="popularbrowsers.html">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html">Key Concepts</a></li>
@@ -47,25 +55,33 @@
 
             <section>
                 <h2>Key Terms</h2>
-                <ul>
+                <!-- Each term links to its own card on the Key Concepts page -->
+                <ul class="term-list">
                     <li><a href="keyconcepts.html#url">URL</a></li>
                     <li><a href="keyconcepts.html#http">HTTP / HTTPS</a></li>
                     <li><a href="keyconcepts.html#tcp">TCP</a></li>
                     <li><a href="keyconcepts.html#ip">IP</a></li>
                     <li><a href="keyconcepts.html#dns">DNS</a></li>
+                    <li><a href="keyconcepts.html#tls">TLS</a></li>
+                    <li><a href="keyconcepts.html#html">HTML</a></li>
+                    <li><a href="keyconcepts.html#css">CSS</a></li>
+                    <li><a href="keyconcepts.html#dom">DOM</a></li>
                     <li><a href="keyconcepts.html#browser-engine">Browser engine</a></li>
                     <li><a href="keyconcepts.html#javascript">JavaScript</a></li>
+                    <li><a href="keyconcepts.html#cookies">Cookies</a></li>
+                    <li><a href="keyconcepts.html#cache">Cache</a></li>
                 </ul>
             </section>
             
             <section class="card">
                 <h2>Table of Contents</h2>
                 <ul>
-                    <li><a href="browserhistory.html">Browser History</a> - Overview of early browsers and rise and fall of certain browsers.</li>
-                    <li><a href="popularbrowsers.html">Popular Browsers</a> - Overview of popular browsers on desktop and mobile.</li>
-                    <li><a href="keyconcepts.html">Key Concepts</a> - Overview of key concepts.</li>
-                    <li><a href="references.html">References</a> - References and learning resources.</li>
-                    <li><a href="quiz.html">Quiz</a> - Take a quiz to test your knowledge!</li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a> - The parts of a browser and every step from typing a URL to seeing the page.</li>
+                    <li><a href="browserhistory.html">Browser History</a> - A timeline of browsers, the browser wars, the move to mobile and what comes next.</li>
+                    <li><a href="popularbrowsers.html">Popular Browsers</a> - Today's most popular browsers on desktop and mobile, and why the numbers differ.</li>
+                    <li><a href="keyconcepts.html">Key Concepts</a> - Short explanations of the terms used across the site.</li>
+                    <li><a href="references.html">References</a> - Sources for this research, grouped by topic.</li>
+                    <li><a href="quiz.html">Quiz</a> - Test what you learned with a 10-question quiz.</li>
                     <li><a href="about.html">About</a> - About this website.</li>
                 </ul>
             </section>
