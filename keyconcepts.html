@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Key Concepts | Web Browsers</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Site script: opens and closes the menu on small screens -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -13,10 +16,15 @@
     <header class="site-header">
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
+
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
             <!--Nav-->
-            <nav class="main-nav" aria-label="Main menu">
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a></li>
                     <li><a href="browserhistory.html">Browser History</a></li>
                     <li><a href="popularbrowsers.html">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html" aria-current="page">Key Concepts</a></li>
@@ -27,76 +35,154 @@
             </nav>
         </div>
     </header>
-    
+
     <!-- Main page content -->
     <main class="page-content">
         <div class="content-container">
             <h1 id="page-title">Key Concepts</h1>
             <p class="lead">
-                Communication over the internet relies on several protocols to move data
-                between devices. These concepts explain what happens behind the scenes
-                every time you open a web page.
+                A lot happens behind the scenes every time you open a web page. These
+                concepts are grouped in the order they come up: getting the page from
+                the server, building it on screen, and the data the browser keeps
+                afterwards. See <a href="howbrowserswork.html">How Browsers Work</a> for
+                how they fit together.
             </p>
 
-            <!-- Concept list -->
-            <div class="card-grid card-rows">
-                <!-- Each concept has an id so other pages can link straight to it, e.g. keyconcepts.html#dns -->
-                <article class="card" id="url">
-                    <h3>URL</h3>
-                    <p>
-                        A Uniform Resource Locator is the address of a page on the web,
-                        such as <code>https://www.youtube.com</code>. Entering one in the
-                        address bar is how a user starts loading a page.
-                    </p>
-                </article>
-                <article class="card" id="http">
-                    <h3>HTTP and HTTPS</h3>
-                    <p>
-                        Hypertext Transfer Protocol lets a browser request pages from a
-                        server and receive them. HTTPS is the secure version, which encrypts
-                        the data sent between the browser and the server.
-                    </p>
-                </article>
-                <article class="card" id="tcp">
-                    <h3>TCP</h3>
-                    <p>
-                        Transmission Control Protocol delivers data reliably between devices.
-                        It breaks data into packets and makes sure they are reassembled in
-                        the correct order.
-                    </p>
-                </article>
-                <article class="card" id="ip">
-                    <h3>IP</h3>
-                    <p>
-                        Internet Protocol gives every device a unique address, called an IP
-                        address, and routes packets to those addresses.
-                    </p>
-                </article>
-                <article class="card" id="dns">
-                    <h3>DNS</h3>
-                    <p>
-                        The Domain Name System works like a phonebook. It turns easy to
-                        remember names like <code>www.youtube.com</code> into the numeric IP
-                        addresses computers use.
-                    </p>
-                </article>
-                <article class="card" id="browser-engine">
-                    <h3>Browser Engine</h3>
-                    <p>
-                        The part of a browser that interprets HTML, CSS and JavaScript and
-                        draws the page. The three major engines are Chromium, WebKit and Gecko.
-                    </p>
-                </article>
-                <article class="card" id="javascript">
-                    <h3>JavaScript</h3>
-                    <p>
-                        The language used with HTML and CSS to build web apps. Introduced in
-                        1995, it was slow until Google's V8 engine (2008) compiled it to
-                        machine code just in time. Today it lets browsers run complete
-                        applications.
-                    </p>
-                </article>
-            </div>
+            <!-- Each concept has an id so other pages can link straight to it, e.g. keyconcepts.html#dns -->
+
+            <section>
+                <h2>Getting the Page</h2>
+                <div class="card-grid card-rows">
+                    <article class="card" id="url">
+                        <h3>URL</h3>
+                        <p>
+                            A Uniform Resource Locator is the address of a page on the web,
+                            such as <code>https://www.youtube.com/watch</code>. It has a
+                            protocol (<code>https</code>), a domain name
+                            (<code>www.youtube.com</code>) and a path (<code>/watch</code>).
+                            Entering one in the address bar is how a user starts loading a page.
+                        </p>
+                    </article>
+                    <article class="card" id="http">
+                        <h3>HTTP and HTTPS</h3>
+                        <p>
+                            Hypertext Transfer Protocol lets a browser request pages from a
+                            server and receive them. Every response has a status code, such as
+                            <code>200 OK</code> or <code>404 Not Found</code>. HTTPS is the
+                            secure version, which encrypts the data sent between the browser
+                            and the server.
+                        </p>
+                    </article>
+                    <article class="card" id="tcp">
+                        <h3>TCP</h3>
+                        <p>
+                            Transmission Control Protocol delivers data reliably between devices.
+                            It breaks data into packets and makes sure they are reassembled in
+                            the correct order.
+                        </p>
+                    </article>
+                    <article class="card" id="ip">
+                        <h3>IP</h3>
+                        <p>
+                            Internet Protocol gives every device a unique address, called an IP
+                            address, and routes packets to those addresses.
+                        </p>
+                    </article>
+                    <article class="card" id="dns">
+                        <h3>DNS</h3>
+                        <p>
+                            The Domain Name System works like a phonebook. It turns easy to
+                            remember names like <code>www.youtube.com</code> into the numeric IP
+                            addresses computers use.
+                        </p>
+                    </article>
+                    <article class="card" id="tls">
+                        <h3>TLS</h3>
+                        <p>
+                            Transport Layer Security is what puts the "S" in HTTPS. It checks
+                            the website's certificate to prove the server is who it claims to
+                            be, then encrypts everything sent over the connection. Browsers
+                            show the result with the lock icon in the address bar.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Building the Page</h2>
+                <div class="card-grid card-rows">
+                    <article class="card" id="html">
+                        <h3>HTML</h3>
+                        <p>
+                            HyperText Markup Language describes a page's content and structure:
+                            headings, paragraphs, links, images, tables and forms. It is the
+                            first file the browser downloads for a page.
+                        </p>
+                    </article>
+                    <article class="card" id="css">
+                        <h3>CSS</h3>
+                        <p>
+                            Cascading Style Sheets control how the content looks: colors,
+                            fonts, spacing and layout. Media queries in CSS let a page change
+                            its layout for different screen sizes.
+                        </p>
+                    </article>
+                    <article class="card" id="dom">
+                        <h3>DOM</h3>
+                        <p>
+                            The Document Object Model is the tree of elements the browser
+                            builds from the HTML. JavaScript changes the page by changing the
+                            DOM, for example when this site's quiz shows your results.
+                        </p>
+                    </article>
+                    <article class="card" id="browser-engine">
+                        <h3>Browser Engine</h3>
+                        <p>
+                            The part of a browser that interprets HTML, CSS and JavaScript and
+                            draws the page. The three major engines are Blink (used by Chrome,
+                            Edge and other Chromium-based browsers), WebKit (Safari) and Gecko
+                            (Firefox).
+                        </p>
+                    </article>
+                    <article class="card" id="javascript">
+                        <h3>JavaScript</h3>
+                        <p>
+                            The language used with HTML and CSS to build web apps. Introduced in
+                            1995, it was slow until Google's V8 engine (2008) compiled it to
+                            machine code just in time. Today it lets browsers run complete
+                            applications.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Data the Browser Keeps</h2>
+                <div class="card-grid card-rows">
+                    <article class="card" id="cookies">
+                        <h3>Cookies</h3>
+                        <p>
+                            Small pieces of data a website asks the browser to save and send
+                            back on later visits. They keep you logged in and remember
+                            settings. Third-party cookies, set by other companies' content
+                            on a page, can be used to track users across websites.
+                        </p>
+                    </article>
+                    <article class="card" id="cache">
+                        <h3>Cache</h3>
+                        <p>
+                            A store of files the browser has already downloaded, such as
+                            images, stylesheets and scripts. When you visit the page again, the
+                            browser can reuse them instead of downloading them again, so the
+                            page loads faster.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <p class="note">
+                Sources: MDN Web Docs and web.dev. See <a href="references.html">References</a>.
+            </p>
         </div>
     </main>
 
