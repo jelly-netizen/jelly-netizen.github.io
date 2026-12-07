@@ -6,8 +6,9 @@
     <title>Quiz | Web Browsers</title>
     <link rel="stylesheet" href="style.css">
 
-    <!-- Quiz JS defers run until after HTML loads -->
-    <script src="quiz.js" defer></script>
+    <!-- Site script: mobile menu, plus the quiz timer, grading, results and reset.
+         "defer" runs it after the HTML loads. -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -16,9 +17,14 @@
     <header class="site-header">
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
-            <nav class="main-nav" aria-label="Main menu">
+
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a></li>
                     <li><a href="browserhistory.html">Browser History</a></li>
                     <li><a href="popularbrowsers.html">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html">Key Concepts</a></li>
@@ -39,7 +45,7 @@
                 history, today's popular browsers and the key concepts behind the web.
             </p>
 
-            <!-- Start screen, shown until the user clicks Start -->
+            <!-- Start screen: shown until the user clicks Start -->
             <section id="quiz-intro" class="card">
                 <h2>Before You Start</h2>
                 <ul>
@@ -51,15 +57,16 @@
                 <button type="button" id="start-btn" class="btn btn-primary">Start Quiz</button>
             </section>
 
-            <!-- Countdown timer, stays at the top of the screen while scrolling -->
+            <!-- Countdown timer: stays at the top of the screen while scrolling -->
             <div id="quiz-timer" class="quiz-timer" hidden>
                 Time left: <span id="time-left">10:00</span>
             </div>
 
-            <!-- Results, filled in by quiz.js after the quiz is submitted -->
+            <!-- Results: filled in by script.js after the quiz is submitted -->
             <section id="quiz-results" class="quiz-results" aria-live="polite" hidden></section>
 
-            <!-- The quiz form, user can submit with blank ansers. Unanswered questions are marked incorrect -->
+            <!-- The quiz form. "novalidate" lets the user submit with blank answers;
+                 blank answers are graded as incorrect. -->
             <form id="quiz-form" class="quiz-form" novalidate hidden>
 
                 <!-- Question 1: fill in the blank -->
