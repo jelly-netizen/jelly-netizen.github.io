@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Browsers Work | Web Browsers</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Site script: opens and closes the menu on small screens -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Site header and main menu -->
+    <header class="site-header">
+        <div class="header-content">
+            <p class="site-name"><a href="index.html">Web Browsers</a></p>
+
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="howbrowserswork.html" aria-current="page">How Browsers Work</a></li>
+                    <li><a href="browserhistory.html">Browser History</a></li>
+                    <li><a href="popularbrowsers.html">Popular Browsers</a></li>
+                    <li><a href="keyconcepts.html">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main page content -->
+    <main class="page-content">
+        <div class="content-container">
+            <h1 id="page-title">How Browsers Work</h1>
+            <p class="lead">
+                Every web page goes through the same journey: the browser finds the
+                server, downloads the files, and turns them into the page you see. This
+                page explains the parts of a browser and what each one does along the way.
+            </p>
+
+            <!-- On this page: jump links to each section -->
+            <nav class="card page-toc" aria-label="On this page">
+                <h2>On This Page</h2>
+                <ol>
+                    <li><a href="#what-is-a-browser">What Is a Web Browser?</a></li>
+                    <li><a href="#inside-a-browser">Inside a Browser</a></li>
+                    <li><a href="#url-to-page">From URL to Page</a></li>
+                    <li><a href="#processes">One Browser, Many Processes</a></li>
+                    <li><a href="#engines">Browser Engines Today</a></li>
+                </ol>
+            </nav>
+
+            <section id="what-is-a-browser">
+                <h2>What Is a Web Browser?</h2>
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Its Purpose</h3>
+                        <ul>
+                            <li>A browser fetches content from the web and displays it on a user's device.</li>
+                            <li>The user starts by entering a <a href="keyconcepts.html#url">URL</a> in the address bar or clicking a link.</li>
+                            <li>Pages are retrieved over <a href="keyconcepts.html#http">HTTP or HTTPS</a>.</li>
+                            <li>The same page can look slightly different depending on which browser draws it.</li>
+                            <li>A browser is not a search engine, but modern browsers build one into the address bar.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Client and Server</h3>
+                        <ul>
+                            <li>The browser is the <strong>client</strong>. It asks for files.</li>
+                            <li>A web <strong>server</strong> stores the files and sends them back.</li>
+                            <li>
+                                The files are mostly HTML (content), CSS (style),
+                                JavaScript (behavior) and media such as images.
+                            </li>
+                            <li>
+                                The browser's job is to turn those files into an
+                                interactive page, as fast as possible.
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="inside-a-browser">
+                <h2>Inside a Browser</h2>
+                <p>
+                    Browsers are large programs, but most of them are built from the
+                    same main parts. The diagram shows how they connect: the user
+                    interface talks to the browser engine, which controls the rendering
+                    engine, and the rendering engine uses the parts underneath it to get
+                    files, run scripts and draw on the screen.
+                </p>
+
+                <figure class="diagram diagram-narrow">
+                    <img src="images/browser-architecture.svg" width="400" height="320"
+                         alt="Diagram: the user interface sits on top of the browser engine, which controls the rendering engine. The rendering engine uses networking, the JavaScript engine and the UI backend. The browser engine also uses data storage.">
+                    <figcaption>The main parts of a web browser (based on Garsiel and Irish, web.dev)</figcaption>
+                </figure>
+
+                <!-- One row per browser component -->
+                <div class="card-grid card-rows">
+                    <article class="card">
+                        <h3>User Interface</h3>
+                        <p>
+                            Everything you click on except the page itself: the address bar,
+                            back and forward buttons, tabs, bookmarks and settings.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Browser Engine</h3>
+                        <p>
+                            The coordinator. It passes actions from the user interface to
+                            the rendering engine, for example telling it to load a new page
+                            when you press Back.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Rendering Engine</h3>
+                        <p>
+                            Reads the HTML and CSS and draws the page. This is the part
+                            people usually mean by "browser engine": Blink in Chrome and
+                            Edge, WebKit in Safari and Gecko in Firefox.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Networking</h3>
+                        <p>
+                            Downloads files from servers. It handles DNS lookups, HTTP
+                            requests, secure connections and the cache of files that were
+                            already downloaded.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>JavaScript Engine</h3>
+                        <p>
+                            Runs the page's scripts. Chrome uses V8, Safari uses
+                            JavaScriptCore and Firefox uses SpiderMonkey. Modern engines
+                            compile JavaScript to machine code while the page runs.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>UI Backend</h3>
+                        <p>
+                            Draws basic pieces such as windows, buttons and drop-down
+                            boxes using the operating system's own drawing tools.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Data Storage</h3>
+                        <p>
+                            Saves data on the device: <a href="keyconcepts.html#cookies">cookies</a>,
+                            the <a href="keyconcepts.html#cache">cache</a>, saved passwords and
+                            storage that websites use, such as <code>localStorage</code>.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="url-to-page">
+                <h2>From URL to Page</h2>
+                <p>
+                    Loading a page happens in two stages. First the browser has to find
+                    the server and download the files. Then it has to turn those files
+                    into pixels on the screen. Each step below has to finish, at least
+                    partly, before the next one can start.
+                </p>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Stage 1: Getting the Files</h3>
+                        <ol>
+                            <li>
+                                <strong>Read the URL.</strong> The browser splits it into the
+                                protocol (<code>https</code>), the domain name and the path. If
+                                what you typed is not a URL, it searches for it instead.
+                            </li>
+                            <li>
+                                <strong>DNS lookup.</strong> The domain name is turned into an
+                                IP address using <a href="keyconcepts.html#dns">DNS</a>. Recent
+                                answers are cached, so this step is often skipped.
+                            </li>
+                            <li>
+                                <strong>Connect.</strong> The browser opens a
+                                <a href="keyconcepts.html#tcp">TCP</a> connection to the server
+                                with a three-step "handshake".
+                            </li>
+                            <li>
+                                <strong>Secure the connection.</strong> For HTTPS, a
+                                <a href="keyconcepts.html#tls">TLS</a> handshake checks the
+                                server's certificate and agrees on encryption keys.
+                            </li>
+                            <li>
+                                <strong>Request the page.</strong> The browser sends an HTTP
+                                request. The server answers with a status code, such as
+                                <code>200 OK</code> or <code>404 Not Found</code>, and the HTML.
+                            </li>
+                        </ol>
+                    </article>
+
+                    <article class="card">
+                        <h3>Stage 2: Building the Page</h3>
+                        <ol start="6">
+                            <li>
+                                <strong>Build the DOM.</strong> The HTML is parsed into the
+                                <a href="keyconcepts.html#dom">DOM</a>, a tree of every element
+                                on the page. Links to CSS, scripts and images are requested as
+                                they are found.
+                            </li>
+                            <li>
+                                <strong>Build the CSSOM.</strong> The CSS is parsed into a
+                                second tree that holds every style rule.
+                            </li>
+                            <li>
+                                <strong>Run JavaScript.</strong> A normal
+                                <code>&lt;script&gt;</code> tag pauses the HTML parser until the
+                                script downloads and runs. That is why this site loads its
+                                script with <code>defer</code>, which waits until the HTML is
+                                parsed.
+                            </li>
+                            <li>
+                                <strong>Render tree.</strong> The DOM and CSSOM are combined
+                                into a tree of only the visible elements. Anything with
+                                <code>display: none</code> is left out.
+                            </li>
+                            <li>
+                                <strong>Layout.</strong> The browser works out the size and
+                                position of every element based on the screen width. This is
+                                the step where responsive CSS, such as media queries, takes effect.
+                            </li>
+                            <li>
+                                <strong>Paint and composite.</strong> Text, colors, borders and
+                                images are drawn into layers, and the layers are combined in
+                                the right order, often by the graphics card (GPU).
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+
+                <!-- Two versions of the diagram: a wide one, and a tall one that
+                     stays readable on phones (picked by the media attribute) -->
+                <figure class="diagram">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="images/rendering-pipeline-tall.svg" width="320" height="470">
+                        <img src="images/rendering-pipeline.svg" width="780" height="172"
+                             alt="Diagram: HTML is parsed into the DOM and CSS into the CSSOM. Both are combined into the render tree, followed by layout, paint and composite.">
+                    </picture>
+                    <figcaption>Stage 2: how HTML and CSS become pixels (based on MDN)</figcaption>
+                </figure>
+
+                <p>
+                    The work does not stop once the page appears. When JavaScript or the
+                    user changes something, the browser repeats only the steps it needs.
+                    Changing a color only needs a new paint, but changing the size of an
+                    element means layout has to run again for everything around it. This
+                    is why smooth animations usually change only properties like
+                    <code>transform</code> and <code>opacity</code>, which can skip
+                    straight to the composite step.
+                </p>
+            </section>
+
+            <section id="processes">
+                <h2>One Browser, Many Processes</h2>
+                <p>
+                    Early browsers ran as a single program, so one broken page could crash
+                    every open window. Google Chrome, released in 2008, split the browser
+                    into several separate <strong>processes</strong>, and Firefox, Safari
+                    and Edge now work the same way.
+                </p>
+
+                <!-- On phones each row becomes a card with the process name as its title -->
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption>Main processes in Google Chrome</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Process</th>
+                                <th scope="col">What it does</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Browser process</th>
+                                <td>Runs the user interface (address bar, tabs, buttons), and manages network requests and file access.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Renderer process</th>
+                                <td>Turns a page's HTML, CSS and JavaScript into the page. Each tab or site usually gets its own.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">GPU process</th>
+                                <td>Draws to the screen using the graphics card, for every tab.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Extension and utility processes</th>
+                                <td>Run browser extensions and helper services separately from the pages.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Why It Helps</h3>
+                        <ul>
+                            <li><strong>Stability:</strong> if one page crashes, only its tab closes, not the whole browser.</li>
+                            <li>
+                                <strong>Security:</strong> each renderer runs in a
+                                <em>sandbox</em> that limits what it can touch on your
+                                computer.
+                            </li>
+                            <li>
+                                <strong>Site Isolation:</strong> pages from different
+                                websites are kept in different processes, so a malicious site
+                                has a much harder time reading data from another site.
+                            </li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>The Trade-Off</h3>
+                        <ul>
+                            <li>Every process needs its own memory, so many open tabs use a lot of RAM.</li>
+                            <li>
+                                On devices with little memory, Chrome combines some processes
+                                to use less, at the cost of some of the stability benefits.
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="engines">
+                <h2>Browser Engines Today</h2>
+                <p>
+                    There are dozens of browsers, but only three major rendering engines.
+                    Most browsers are built on top of one of them.
+                </p>
+
+                <!-- data-label holds each column name; the CSS shows it when the table is stacked into cards on phones -->
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption>The three major browser engines</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Engine</th>
+                                <th scope="col">Made by</th>
+                                <th scope="col">Used in</th>
+                                <th scope="col">JavaScript engine</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Blink</th>
+                                <td data-label="Made by">Google (Chromium project)</td>
+                                <td data-label="Used in">Chrome, Edge, Opera, Brave, Samsung Internet</td>
+                                <td data-label="JavaScript engine">V8</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">WebKit</th>
+                                <td data-label="Made by">Apple</td>
+                                <td data-label="Used in">Safari, and most browsers on iPhone and iPad</td>
+                                <td data-label="JavaScript engine">JavaScriptCore</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Gecko</th>
+                                <td data-label="Made by">Mozilla</td>
+                                <td data-label="Used in">Firefox</td>
+                                <td data-label="JavaScript engine">SpiderMonkey</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>How We Got Here</h3>
+                        <ul>
+                            <li>WebKit grew out of KHTML, the engine of the Linux browser Konqueror, and Apple used it to build Safari in 2003.</li>
+                            <li>Chrome launched in 2008 using WebKit, then Google split off its own version, Blink, in 2013.</li>
+                            <li>Opera dropped its own engine for Blink in 2013, and Microsoft rebuilt Edge on Chromium in 2020.</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Why It Matters</h3>
+                        <ul>
+                            <li>
+                                Blink now powers the large majority of browsers. That makes
+                                life easier for web developers, since most users see pages
+                                drawn the same way.
+                            </li>
+                            <li>
+                                The downside is that one company's decisions shape how the
+                                web works for almost everyone. Gecko and WebKit are the main
+                                alternatives left.
+                            </li>
+                            <li>
+                                Until 2024, Apple required every browser on iPhone to use
+                                WebKit. The EU's Digital Markets Act now lets browsers in the
+                                EU use their own engines on iOS.
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <p class="note">
+                Sources: web.dev "How browsers work", MDN "Populating the page", Chrome for
+                Developers "Inside look at modern web browser", the Chromium Blog and the
+                Chromium Site Isolation page. See <a href="references.html">References</a>.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>This website is a class project for IT 3203 Web Development.</p>
+            <p><a href="https://ksuweb.github.io/IT3203/">Visit the IT 3203 class website</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
