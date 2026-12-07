@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>References | Web Browsers</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Site script: opens and closes the menu on small screens -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -12,10 +15,15 @@
         <div class="header-content">
             <p class="site-name"><a href="index.html">Web Browsers</a></p>
 
+            <!-- Menu button: only shown on small screens, opens and closes the menu (see script.js) -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+
+
             <!-- Nav -->
-            <nav class="main-nav" aria-label="Main menu">
+            <nav class="main-nav" id="main-menu" aria-label="Main menu">
                 <ul>
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="howbrowserswork.html">How Browsers Work</a></li>
                     <li><a href="browserhistory.html">Browser History</a></li>
                     <li><a href="popularbrowsers.html">Popular Browsers</a></li>
                     <li><a href="keyconcepts.html">Key Concepts</a></li>
@@ -31,46 +39,71 @@
     <main class="page-content">
         <div class="content-container">
             <h1 id="page-title">References and Resources</h1>
-            <p class="lead">Sources used for this research.</p>
-            <div class="card-grid">
-                <section class="card">
-                    <h2>References</h2>
-                    <ol>
-                        <li><a href="https://en.wikipedia.org/wiki/Web_browser">Web browser</a> &ndash; Wikipedia</li>
-                        <li><a href="https://www.geeksforgeeks.org/computer-networks/web-protocols/">Web Protocols</a> &ndash; GeeksforGeeks</li>
-                        <li><a href="https://en.wikipedia.org/wiki/NCSA_Mosaic">NCSA Mosaic</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Google_Chrome">Google Chrome</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Usage_share_of_web_browsers">Usage share of web browsers</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Safari_(web_browser)">Safari (web browser)</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Browser_wars">Browser wars</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Microsoft_Edge">Microsoft Edge</a> &ndash; Wikipedia</li>
-                        <li><a href="https://en.wikipedia.org/wiki/Firefox">Firefox</a> &ndash; Wikipedia</li>
-                        <li>
-                            <a href="https://open-web-advocacy.org/blog/is-it-worth-killing-mozilla-to-shave-off-less-than-1-percent-from-googles-market-share/">Is it worth killing Mozilla to shave off less than 1% from Google's market share?</a>
-                            &ndash; Open Web Advocacy
-                        </li>
-                    </ol>
-                </section>
-                <section class="card">
-                    <h2>Learning Resources</h2>
-                    <ul>
-                        <li>
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work">How browsers work</a>
-                            &ndash; MDN Web Docs
-                        </li>
-                        <li>
-                            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">How the web works</a>
-                            &ndash; MDN Web Docs
-                        </li>
-                        <li>
-                            <a href="https://developer.chrome.com/blog/inside-browser-part1">Inside look at modern web browser</a>
-                            &ndash; Chrome for Developers
-                        </li>
-                        <li><a href="https://webassembly.org/">WebAssembly.org</a></li>
-                        <li><a href="https://ksuweb.github.io/IT3203/">IT 3203 class website</a></li>
-                    </ul>
-                </section>
-            </div>
+            <p class="lead">
+                Sources used for this research, grouped by the part of the site they
+                support. Official sources from the browser makers and standards groups
+                are listed first in each group.
+            </p>
+
+            <section>
+                <h2>How Browsers Work</h2>
+                <ol class="reference-list">
+                    <li><a href="https://web.dev/articles/howbrowserswork">How browsers work: Behind the scenes of modern web browsers</a> &ndash; Tali Garsiel and Paul Irish, web.dev</li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work">Populating the page: how browsers work</a> &ndash; MDN Web Docs</li>
+                    <li><a href="https://developer.chrome.com/blog/inside-browser-part1">Inside look at modern web browser (part 1)</a> &ndash; Mariko Kosaka, Chrome for Developers</li>
+                    <li><a href="https://www.chromium.org/Home/chromium-security/site-isolation/">Site Isolation</a> &ndash; The Chromium Projects</li>
+                    <li><a href="https://blog.chromium.org/2013/04/blink-rendering-engine-for-chromium.html">Blink: A rendering engine for the Chromium project</a> &ndash; Chromium Blog, 2013</li>
+                    <li><a href="https://webkit.org/project/">The WebKit Open Source Project</a> &ndash; WebKit</li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">Overview of HTTP</a> &ndash; MDN Web Docs</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Digital_Markets_Act">Digital Markets Act</a> &ndash; Wikipedia</li>
+                    <li><a href="https://www.geeksforgeeks.org/computer-networks/web-protocols/">Web Protocols</a> &ndash; GeeksforGeeks</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Web_browser">Web browser</a> &ndash; Wikipedia</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Browser History</h2>
+                <ol class="reference-list">
+                    <li><a href="https://www.w3.org/People/Berners-Lee/WorldWideWeb.html">WorldWideWeb, the first Web client</a> &ndash; Tim Berners-Lee, W3C</li>
+                    <li><a href="https://www.mozilla.org/en-US/about/history/">History of the Mozilla Project</a> &ndash; Mozilla</li>
+                    <li><a href="https://googleblog.blogspot.com/2008/09/fresh-take-on-browser.html">A fresh take on the browser</a> &ndash; Official Google Blog, 2008</li>
+                    <li><a href="https://blogs.windows.com/windowsexperience/2020/01/15/new-year-new-browser-the-new-microsoft-edge-is-out-of-preview-and-now-available-for-download/">New year, new browser: the new Microsoft Edge is out of preview</a> &ndash; Windows Experience Blog, 2020</li>
+                    <li><a href="https://blogs.windows.com/windowsexperience/2022/06/15/internet-explorer-11-has-retired-and-is-officially-out-of-support-what-you-need-to-know/">Internet Explorer 11 has retired and is officially out of support</a> &ndash; Windows Experience Blog, 2022</li>
+                    <li><a href="https://en.wikipedia.org/wiki/NCSA_Mosaic">NCSA Mosaic</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Netscape_Navigator">Netscape Navigator</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Browser_wars">Browser wars</a> &ndash; Wikipedia</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Browsers and Market Share</h2>
+                <ol class="reference-list">
+                    <li><a href="https://gs.statcounter.com/browser-market-share">Browser Market Share Worldwide</a> &ndash; StatCounter Global Stats</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Usage_share_of_web_browsers">Usage share of web browsers</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Google_Chrome">Google Chrome</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Safari_(web_browser)">Safari (web browser)</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Microsoft_Edge">Microsoft Edge</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Firefox">Firefox</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Opera_(web_browser)">Opera (web browser)</a> &ndash; Wikipedia</li>
+                    <li><a href="https://en.wikipedia.org/wiki/Brave_(web_browser)">Brave (web browser)</a> &ndash; Wikipedia</li>
+                    <li>
+                        <a href="https://open-web-advocacy.org/blog/is-it-worth-killing-mozilla-to-shave-off-less-than-1-percent-from-googles-market-share/">Is it worth killing Mozilla to shave off less than 1% from Google's market share?</a>
+                        &ndash; Open Web Advocacy
+                    </li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Learning Resources</h2>
+                <ul class="reference-list">
+                    <li>
+                        <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">How the web works</a>
+                        &ndash; MDN Web Docs
+                    </li>
+                    <li><a href="https://webassembly.org/">WebAssembly.org</a></li>
+                    <li><a href="https://ksuweb.github.io/IT3203/">IT 3203 class website</a></li>
+                </ul>
+            </section>
         </div>
     </main>
     
