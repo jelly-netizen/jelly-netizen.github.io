@@ -27,6 +27,12 @@ section > h2:first-child {
     margin-top: 0;
 }
 
+/* Responsive images: never wider than their container, and they keep their shape */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 /* General link colors with a hover effect */
 a {
     color: #8ab4f8;
@@ -97,6 +103,29 @@ a:hover {
     color: #181818;
 }
 
+/* Menu button: hidden on larger screens, shown on phones (see Responsive Design) */
+.menu-toggle {
+    display: none;
+    padding: 8px 16px;
+    background-color: transparent;
+    color: #8ab4f8;
+    border: 2px solid #8ab4f8;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+    background-color: #2f3b52;
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid #f6c35b;
+    outline-offset: 2px;
+}
+
 
 /* ==============================
     Main Content
@@ -114,6 +143,8 @@ a:hover {
     background-color: #222;
     border: 1px solid #444;
     border-radius: 6px;
+    /* Long words and URLs wrap instead of making the page scroll sideways */
+    overflow-wrap: break-word;
 }
 
 /* ID selector */
@@ -266,8 +297,10 @@ a:hover {
     color: #ffffff;
 }
 
-/* White background for logos */
+/* White background for logos. max-width: none so the table counts the
+   logo's full width when sizing the column (the logo is already small) */
 .browser-table img {
+    max-width: none;
     width: 48px;
     height: 48px;
     margin-right: 10px;
@@ -300,6 +333,100 @@ a:hover {
 /* Give the Highlights column enough room to read comfortably */
 .browser-table td:last-child {
     min-width: 240px;
+}
+
+/* ==============================
+   Data Tables (timeline, processes, engines)
+   ============================== */
+
+.data-table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+}
+
+.data-table caption {
+    margin-bottom: 10px;
+    text-align: left;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px 12px;
+    border: 1px solid #444;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table thead th {
+    background-color: #2f3b52;
+    color: #ffffff;
+}
+
+/* First cell of each row (the row's name) */
+.data-table tbody th {
+    color: #8ab4f8;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #2a2a2a;
+}
+
+/* ==============================
+   Diagrams and Page Contents
+   ============================== */
+
+/* Diagrams scale with the page but never grow past their natural size */
+.diagram {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.diagram img {
+    width: 100%;
+    max-width: 780px;
+}
+
+.diagram-narrow img {
+    max-width: 440px;
+}
+
+.diagram figcaption {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #999999;
+}
+
+/* Homepage key terms flow into as many columns as fit (at least 150px each),
+   so the list is up to four columns on desktop and fewer on small screens */
+.term-list {
+    columns: 4 150px;
+    column-gap: 20px;
+}
+
+.term-list li {
+    margin-bottom: 4px;
+}
+
+/* Reference lists: a little space between entries so long titles are easy to scan */
+.reference-list li {
+    margin-bottom: 8px;
+}
+
+/* "On This Page" box with jump links to each section */
+.page-toc {
+    margin-bottom: 10px;
+}
+
+.page-toc ol {
+    margin: 0;
+}
+
+/* Leave space above a section when a jump link scrolls to it */
+section[id] {
+    scroll-margin-top: 20px;
 }
 
 /* ==============================
@@ -379,6 +506,8 @@ a:hover {
 /* --- Questions --- */
 
 .question {
+    /* Fieldsets refuse to shrink below their content by default; this lets them fit small screens */
+    min-width: 0;
     margin: 0 0 20px 0;
     padding: 20px;
     background-color: #2a2a2a;
@@ -609,29 +738,357 @@ a:hover {
 
 
 /* ==============================
-   Mobile
+   Responsive Design
+   The styles above are for desktops (wider than 900px).
+   Two breakpoints adjust the layout for smaller screens:
+   - Tablets: 900px wide and under
+   - Phones:  600px wide and under (these rules add to the tablet rules)
    ============================== */
 
-@media (max-width: 600px) {
+/* ---------- Tablets (900px and under) ---------- */
+
+@media (max-width: 900px) {
+    .header-content,
+    .footer-content {
+        width: 95%;
+    }
+
     .content-container {
         width: 95%;
-        padding: 20px;
+        padding: 25px;
+    }
+
+    #page-title {
+        font-size: 2em;
+    }
+
+    /* Narrower heading column for Key Concepts and Browser Profiles */
+    .card-rows .card {
+        grid-template-columns: 140px 1fr;
+        gap: 15px;
+    }
+
+    /* Smaller logos and text so the market share table fits better */
+    .browser-table {
+        font-size: 0.95em;
+    }
+
+    /* Logo sits above the browser name so the name can wrap */
+    .browser-table tbody th {
+        white-space: normal;
+    }
+
+    .browser-table img {
+        display: block;
+        width: 36px;
+        height: 36px;
+        margin: 0 0 6px 0;
+    }
+
+    .browser-table th,
+    .browser-table td {
+        padding: 8px;
+    }
+
+    .browser-table td:last-child {
+        min-width: 0;
+    }
+}
+
+/* ---------- Phones (600px and under) ---------- */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    h2 {
+        margin-top: 30px;
+    }
+
+    /* --- Page layout: use almost the full width of the screen --- */
+
+    .site-header {
+        padding: 12px 0;
+    }
+
+    .page-content {
+        padding: 15px 0;
+    }
+
+    .content-container {
+        width: 94%;
+        padding: 18px 16px;
     }
 
     #page-title {
         font-size: 1.7em;
     }
-    
-    /* Stack the card heading above its content on phones */
+
+    .card-grid {
+        gap: 15px;
+    }
+
+    /* --- Site menu: site name and Menu button on one row, links underneath --- */
+
+    .header-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .site-name {
+        margin: 0;
+        font-size: 1.5em;
+    }
+
+    /* Only show the button when JavaScript is running to make it work */
+    .js .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        flex-basis: 100%;
+    }
+
+    /* Menu is collapsed until the button opens it */
+    .js .main-nav:not(.open) {
+        display: none;
+    }
+
+    /* Links stacked full width, at least 44px tall so they are easy to tap */
+    .main-nav ul {
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 12px;
+    }
+
+    .main-nav a {
+        padding: 10px 14px;
+        border-color: #444;
+    }
+
+    /* --- Key Concepts and Browser Profiles: heading above the content --- */
+
     .card-rows .card {
         grid-template-columns: 1fr;
         gap: 6px;
     }
 
-    /* On phones the divider moves under the logo and name */
+    /* The divider moves under the logo and name */
     .card-heading {
         padding: 0 0 10px 0;
         border-right: none;
         border-bottom: 1px solid #444;
+    }
+
+    /* --- Tables: each row becomes a card, with column names beside the values --- */
+
+    /* Hide the column headings visually (screen readers still read them) */
+    .browser-table thead,
+    .results-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .browser-table,
+    .browser-table tbody,
+    .browser-table tr,
+    .browser-table th,
+    .browser-table td,
+    .results-table,
+    .results-table tbody,
+    .results-table tr,
+    .results-table td {
+        display: block;
+    }
+
+    .browser-table tr,
+    .results-table tr {
+        margin-bottom: 12px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        background-color: #2a2a2a;
+    }
+
+    .browser-table th,
+    .browser-table td,
+    .results-table td {
+        border: none;
+        border-bottom: 1px solid #383838;
+        text-align: left;
+    }
+
+    .browser-table tr > :last-child,
+    .results-table tr > :last-child {
+        border-bottom: none;
+    }
+
+    .browser-table caption {
+        display: block;
+    }
+
+    /* Short values sit two per row; the name and Highlights take the full width */
+    .browser-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .browser-table tbody th,
+    .browser-table td:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Browser name and logo form the card's title row */
+    .browser-table tbody th {
+        background-color: #2f3b52;
+        border-radius: 6px 6px 0 0;
+    }
+
+    .browser-table td:last-child {
+        min-width: 0;
+    }
+
+    /* Data tables (timeline, processes, engines) stack the same way:
+       the row's name becomes the card title */
+    .data-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .data-table,
+    .data-table caption,
+    .data-table tbody,
+    .data-table tr,
+    .data-table th,
+    .data-table td {
+        display: block;
+    }
+
+    .data-table tr {
+        margin-bottom: 12px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        background-color: #2a2a2a;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+        background-color: #2a2a2a;
+    }
+
+    .data-table th,
+    .data-table td {
+        border: none;
+        border-bottom: 1px solid #383838;
+    }
+
+    .data-table tr > :last-child {
+        border-bottom: none;
+    }
+
+    .data-table tbody th {
+        background-color: #2f3b52;
+        border-radius: 6px 6px 0 0;
+    }
+
+    /* Timeline: year and event side by side, so the list stays short */
+    .timeline tr {
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        margin-bottom: 6px;
+    }
+
+    .timeline tbody th {
+        border-bottom: none;
+        border-radius: 6px 0 0 6px;
+    }
+
+    /* Show the column name (from data-label) before each value */
+    .data-table td[data-label]::before,
+    .browser-table td::before,
+    .results-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.8em;
+        font-weight: bold;
+        color: #999999;
+    }
+
+    .browser-table .num,
+    .results-table .num {
+        text-align: left;
+    }
+
+    /* Striping and hover don't make sense once rows are cards */
+    .browser-table tbody tr:nth-child(even),
+    .browser-table tbody tr:hover {
+        background-color: #2a2a2a;
+    }
+
+    .results-table {
+        background-color: transparent;
+    }
+
+    .results-table caption {
+        display: block;
+    }
+
+    /* Results card: question number, result and score across the top,
+       then the user's answer and the correct answer underneath */
+    .results-table tr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .results-table td:nth-child(1) { grid-row: 1; grid-column: 1; }
+    .results-table td:nth-child(4) { grid-row: 1; grid-column: 2; }
+    .results-table td:nth-child(5) { grid-row: 1; grid-column: 3; border-bottom: 1px solid #383838; }
+
+    .results-table td:nth-child(2),
+    .results-table td:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .results-table td:nth-child(3) {
+        border-bottom: none;
+    }
+
+    /* --- Quiz form: more room to tap, full-width controls --- */
+
+    .question {
+        padding: 15px;
+    }
+
+    .choices label {
+        padding: 12px;
+    }
+
+    .question input[type="text"] {
+        max-width: none;
+        padding: 10px 12px;
+    }
+
+    .quiz-timer {
+        top: 0;
+    }
+
+    .quiz-results {
+        padding: 15px;
+    }
+
+    .quiz-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
     }
 }
