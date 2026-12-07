@@ -1,10 +1,26 @@
 /* ==========================================================
-  10 minute quiz starts when user clicks Start
-  Graded on submit
-  Shows pass/fail, total score, time spent and results
-  Scores and corrects answers for every question
-  retake ckears all answers
-  ========================================================== */
+   1. Mobile menu
+   ========================================================== */
+
+// Lets the CSS know JavaScript is running, so it can collapse the menu on phones.
+// If JavaScript is off, the menu just stays open and every link still works.
+document.documentElement.classList.add("js");
+
+const menuButton = document.querySelector(".menu-toggle");
+const mainMenu = document.getElementById("main-menu");
+
+if (menuButton && mainMenu) {
+    menuButton.addEventListener("click", () => {
+        const isOpen = mainMenu.classList.toggle("open");
+        // Tells screen readers whether the menu is open
+        menuButton.setAttribute("aria-expanded", isOpen);
+    });
+}
+
+
+/* ==========================================================
+   2. Quiz (only runs on quiz.html)
+   ========================================================== */
 
 // ---------- Settings ----------
 
@@ -196,13 +212,15 @@ function gradeQuiz(timedOut) {
             : `<strong>Incorrect</strong> &ndash; ${points}/1 point. Correct answer: ${escapeHtml(correctText)}`;
 
         // Save a row for the results table
+        // data-label gives each cell its column name, which the CSS shows
+        // when the table is stacked into cards on phones
         rows.push(`
             <tr class="${correct ? "correct" : "incorrect"}">
-                <td>${questionId.slice(1)}</td>
-                <td>${escapeHtml(userText)}</td>
-                <td>${escapeHtml(correctText)}</td>
-                <td>${correct ? "Correct" : "Incorrect"}</td>
-                <td class="num">${points}/1</td>
+                <td data-label="Question">${questionId.slice(1)}</td>
+                <td data-label="Your answer">${escapeHtml(userText)}</td>
+                <td data-label="Correct answer">${escapeHtml(correctText)}</td>
+                <td data-label="Result">${correct ? "Correct" : "Incorrect"}</td>
+                <td data-label="Score" class="num">${points}/1</td>
             </tr>`);
     }
 
@@ -287,11 +305,14 @@ function resetQuiz() {
 
 // ---------- Event listeners ----------
 
-startButton.addEventListener("click", startQuiz);
-retakeButton.addEventListener("click", resetQuiz);
+// Only the quiz page has the quiz form, so skip this on every other page
+if (form) {
+    startButton.addEventListener("click", startQuiz);
+    retakeButton.addEventListener("click", resetQuiz);
 
-// Stop the form from reloading the page, and grade it instead
-form.addEventListener("submit", event => {
-    event.preventDefault();
-    gradeQuiz(false);
-});
+    // Stop the form from reloading the page, and grade it instead
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        gradeQuiz(false);
+    });
+}
