@@ -96,13 +96,15 @@
                     same main parts. The diagram shows how they connect: the user
                     interface talks to the browser engine, which controls the rendering
                     engine, and the rendering engine uses the parts underneath it to get
-                    files, run scripts and draw on the screen.
+                    files, run scripts and draw on the screen. (The diagram uses older
+                    names for two of the parts: the "JavaScript interpreter" is the
+                    JavaScript engine, and "data persistence" is data storage.)
                 </p>
 
-                <figure class="diagram diagram-narrow">
-                    <img src="images/browser-architecture.svg" width="400" height="320"
-                         alt="Diagram: the user interface sits on top of the browser engine, which controls the rendering engine. The rendering engine uses networking, the JavaScript engine and the UI backend. The browser engine also uses data storage.">
-                    <figcaption>The main parts of a web browser (based on Garsiel and Irish, web.dev)</figcaption>
+                <figure class="diagram">
+                    <a href="images/browser-components.png" title="Open full size"><img src="images/browser-components.png" width="500" height="339"
+                         alt="Diagram: the user interface sits on top of the browser engine, which controls the rendering engine. The rendering engine uses networking, the JavaScript interpreter and the UI backend. Data persistence (storage) runs alongside all of them."></a>
+                    <figcaption>The main parts of a web browser. Source: Tali Garsiel and Paul Irish, <a href="https://web.dev/articles/howbrowserswork">web.dev</a>, CC BY 4.0</figcaption>
                 </figure>
 
                 <!-- One row per browser component -->
@@ -244,15 +246,12 @@
                     </article>
                 </div>
 
-                <!-- Two versions of the diagram: a wide one, and a tall one that
-                     stays readable on phones (picked by the media attribute) -->
+                <!-- How the WebKit engine turns HTML and CSS into pixels.
+                     Each diagram links to the full-size image, so it can be zoomed on phones -->
                 <figure class="diagram">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="images/rendering-pipeline-tall.svg" width="320" height="470">
-                        <img src="images/rendering-pipeline.svg" width="780" height="172"
-                             alt="Diagram: HTML is parsed into the DOM and CSS into the CSSOM. Both are combined into the render tree, followed by layout, paint and composite.">
-                    </picture>
-                    <figcaption>Stage 2: how HTML and CSS become pixels (based on MDN)</figcaption>
+                    <a href="images/webkit-main-flow.png" title="Open full size"><img src="images/webkit-main-flow.png" width="624" height="289"
+                         alt="Diagram: the HTML parser builds the DOM tree and the CSS parser builds style rules. They are attached to form the render tree, which goes through layout and painting before it is displayed."></a>
+                    <figcaption>Stage 2: how HTML and CSS become pixels in the WebKit engine. Source: Tali Garsiel and Paul Irish, <a href="https://web.dev/articles/howbrowserswork">web.dev</a>, CC BY 4.0</figcaption>
                 </figure>
 
                 <p>
